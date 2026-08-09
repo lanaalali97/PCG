@@ -40,7 +40,7 @@ def split_pipeline(loc_raw: str) -> tuple[str, str] | None:
 def _num(v) -> float:
     if v is None:
         return 0.0
-    s = str(v).strip().replace(",", "").replace("SAR", "").strip()
+    s = str(v).strip().replace(",", "").replace("SAR", "").replace("$", "").strip()
     try:
         return float(s or 0)
     except (TypeError, ValueError):

@@ -19,12 +19,12 @@ const STAGE_OPTIONS = ["Study","DBSP","PP","DD","Construction"];
 const STATUS_OPTIONS = ["Active","On Hold","Completed"];
 const STATUS_COLOR = {Active:"#3FA9A2","On Hold":"#D7A85B",Completed:"#7F9CB0"};
 const CHART_BAR_COLOR = {
-  engineer: "#3FA9A2",
-  saving: "#D7A85B",
+  engineer: "#5B8DEF",
+  saving: "#3FA9A2",
   avoidance: "#C4694C"
 };
-const fmtMoney = v => "SAR " + (v/1000000).toFixed(2).replace(/\.00$/,"") + "MM";
-const fmtFull = v => "SAR " + v.toLocaleString();
+const fmtMoney = v => "$" + (v/1000000).toFixed(2).replace(/\.00$/,"") + "MM";
+const fmtFull = v => "$" + v.toLocaleString();
 const fmtNum = v => (v||0).toLocaleString();
 function esc(s){ return String(s==null?"":s).replace(/"/g,"&quot;"); }
 function normalizeProjectStatus(v){

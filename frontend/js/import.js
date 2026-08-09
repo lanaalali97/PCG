@@ -449,7 +449,7 @@ function downloadImportTemplate(){
     {Field:"Single site", Guidance:"Fill Location; leave From/To blank"},
     {Field:"Pipeline route", Guidance:"Fill From Location and To Location; leave Location blank"},
     {Field:"Dates", Guidance:"Use m/d/yyyy (example: 1/15/2026)"},
-    {Field:"Amounts", Guidance:"Cost Savings and Cost Avoidance are SAR numbers"},
+    {Field:"Amounts", Guidance:"Cost Savings and Cost Avoidance are USD ($) numbers"},
     {Field:"Locations", Guidance:"Use approved location names from the dashboard list"}
   ];
   const wb = XLSX.utils.book_new();

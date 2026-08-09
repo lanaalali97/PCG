@@ -63,12 +63,12 @@
     </div>
     <div class="kpi">
       <div class="k-label"><span class="k-swatch" style="background:var(--teal)"></span>Cost savings</div>
-      <div class="k-value" id="kpiSaving">SAR 0</div>
+      <div class="k-value" id="kpiSaving">$0</div>
       <div class="k-note">realized reduction in spend</div>
     </div>
     <div class="kpi">
       <div class="k-label"><span class="k-swatch" style="background:var(--rust)"></span>Cost avoidance</div>
-      <div class="k-value" id="kpiAvoidance">SAR 0</div>
+      <div class="k-value" id="kpiAvoidance">$0</div>
       <div class="k-note">spend prevented</div>
     </div>
   </div>
@@ -128,12 +128,12 @@
     <button class="reset-btn filter-reset">Reset filters</button>
   </div>
 
-  <div class="grid-main">
+  <div class="grid-main" style="grid-template-columns:1fr 1fr 1fr;">
     <div class="panel">
       <p class="panel-title">Projects per area</p>
       <div class="chart-block">
         <div class="legend-row" id="legendAreaDoughnut"></div>
-        <div class="chart-wrap" style="height:300px;">
+        <div class="chart-wrap" style="height:280px;">
           <canvas id="areaDoughnutChart" role="img" aria-label="Doughnut chart of project counts per area">Project counts per area</canvas>
         </div>
       </div>
@@ -143,19 +143,17 @@
       <p class="panel-title">Projects per stage</p>
       <div class="chart-block">
         <div class="legend-row" id="legendStageDoughnut"></div>
-        <div class="chart-wrap" style="height:300px;">
+        <div class="chart-wrap" style="height:280px;">
           <canvas id="stageChart" role="img" aria-label="Doughnut chart of project counts per stage">Project counts per stage</canvas>
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="grid-main" style="grid-template-columns:1fr;">
     <div class="panel">
       <p class="panel-title">Projects per status</p>
       <div class="chart-block">
         <div class="legend-row" id="legendStatusDoughnut"></div>
-        <div class="chart-wrap" style="height:300px;">
+        <div class="chart-wrap" style="height:280px;">
           <canvas id="statusChart" role="img" aria-label="Doughnut chart of project counts per status">Project counts per status</canvas>
         </div>
       </div>
@@ -241,7 +239,7 @@
     </div>
     <div class="table-foot">
       <span id="rowCountFoot"></span>
-      <span>Amounts in SAR</span>
+      <span>Amounts in USD ($)</span>
     </div>
   </div>
 
@@ -421,8 +419,8 @@
       </select>
       <input type="text" id="addEra" placeholder="ERA (m/d/yyyy)" class="add-input" style="width:140px;">
       <input type="text" id="addErc" placeholder="ERC (m/d/yyyy)" class="add-input" style="width:140px;">
-      <input type="number" id="addSaving" placeholder="Saving (SAR)" class="add-input" style="width:130px;">
-      <input type="number" id="addAvoidance" placeholder="Avoidance (SAR)" class="add-input" style="width:130px;">
+      <input type="number" id="addSaving" placeholder="Saving ($)" class="add-input" style="width:130px;">
+      <input type="number" id="addAvoidance" placeholder="Avoidance ($)" class="add-input" style="width:130px;">
     </div>
 
     <p class="add-section-title">Location</p>
