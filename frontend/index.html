@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Non-IT Capital Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="pre-access">
+
+<div class="landing-screen" id="landingScreen">
+  <img src="assets/aramco-logo.png" alt="Aramco" class="landing-logo" id="landingLogoImg">
+  <div class="landing-content">
+    <div class="landing-pcg">PCG</div>
+    <div class="landing-title">Projects Coordination Group Management Platform</div>
+    <div class="landing-subtitle">Select your access level to continue</div>
+    <div class="landing-cards">
+      <div class="landing-card editor-card" id="chooseEditor">
+        <div class="landing-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <div class="landing-card-title">PCG Editor</div>
+        <div class="landing-card-sub">Manage and update project information</div>
+        <button class="landing-card-btn">Continue as Editor</button>
+      </div>
+      <div class="landing-card viewer-card" id="chooseViewer">
+        <div class="landing-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div class="landing-card-title">Executive Viewer</div>
+        <div class="landing-card-sub">View project performance and infrastructure</div>
+        <button class="landing-card-btn">Continue as Viewer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="hdr">
+    <div class="hdr-left">
+      <p class="eyebrow">PCG &mdash; Projects Coordination Group</p>
+      <h1>Non-IT Capital Projects</h1>
+    </div>
+    <div class="hdr-right">
+      <img src="assets/aramco-logo.png" alt="Aramco" class="logo-mark" id="headerLogoImg">
+      <div style="margin-top:10px;"><span class="dot-live"></span>DATA SYNCED &middot; <span id="recordCountHdr">20</span> RECORDS</div>
+      <div class="role-indicator">
+        <span class="role-badge" id="roleLabel"></span>
+        <button class="switch-access-btn" id="switchAccessBtn">Switch Access</button>
+      </div>
+      <div class="clock" id="clockLine"></div>
+    </div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi">
+      <div class="k-label"><span class="k-swatch" style="background:var(--text-muted)"></span>Total projects</div>
+      <div class="k-value" id="kpiCount">0</div>
+      <div class="k-note" id="kpiCountNote">across all areas</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label"><span class="k-swatch" style="background:var(--teal)"></span>Cost savings</div>
+      <div class="k-value" id="kpiSaving">SAR 0</div>
+      <div class="k-note">realized reduction in spend</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label"><span class="k-swatch" style="background:var(--rust)"></span>Cost avoidance</div>
+      <div class="k-value" id="kpiAvoidance">SAR 0</div>
+      <div class="k-note">spend prevented</div>
+    </div>
+  </div>
+
+  <div class="tab-nav">
+    <button class="tab-btn active" data-page="overview">Overview</button>
+    <button class="tab-btn" data-page="charts">Charts</button>
+    <button class="tab-btn" data-page="infra">Infrastructure</button>
+    <button class="tab-btn" data-page="fibermap">Fiber Map</button>
+    <button class="tab-btn" data-page="table">Projects List</button>
+    <button class="tab-btn editor-only" data-page="add">Add project</button>
+  </div>
+
+  <!-- ============ OVERVIEW ============ -->
+  <section class="page active" data-page="overview">
+
+  <div class="filter-bar">
+    <span class="f-label">Filter</span>
+    <select class="filter-select" data-filter="area"><option value="">All areas</option></select>
+    <select class="filter-select" data-filter="location"><option value="">All locations</option></select>
+    <select class="filter-select" data-filter="stage"><option value="">All stages</option></select>
+    <select class="filter-select" data-filter="engineer"><option value="">All engineers</option></select>
+    <input type="text" class="filter-input" data-filter="bi" placeholder="BI# search">
+    <input type="date" class="filter-input" data-filter="eraFrom" title="ERA from date">
+    <span class="active-count filter-count"></span>
+    <button class="reset-btn filter-reset">Reset filters</button>
+  </div>
+
+  <div class="panel">
+      <p class="panel-title">Projects locations</p>
+      <div class="map-legend" id="overviewLegend"></div>
+      <div style="position:relative;">
+        <svg id="mapSvg" class="dashboard-map" viewBox="0 0 600 500"></svg>
+        <div class="tooltip-map" id="mapTooltip"></div>
+        <div class="map-zoom-controls">
+          <button class="map-zoom-btn" title="Zoom in" onclick="zoomMap('mapSvg', 1.3)">+</button>
+          <button class="map-zoom-btn" title="Zoom out" onclick="zoomMap('mapSvg', 1/1.3)">&minus;</button>
+          <button class="map-zoom-btn" title="Reset view" onclick="resetMapZoom('mapSvg')">&#8634;</button>
+        </div>
+      </div>
+  </div>
+
+  </section>
+
+  <!-- ============ CHARTS ============ -->
+  <section class="page" data-page="charts">
+
+  <div class="filter-bar">
+    <span class="f-label">Filter</span>
+    <select class="filter-select" data-filter="area"><option value="">All areas</option></select>
+    <select class="filter-select" data-filter="location"><option value="">All locations</option></select>
+    <select class="filter-select" data-filter="stage"><option value="">All stages</option></select>
+    <select class="filter-select" data-filter="engineer"><option value="">All engineers</option></select>
+    <input type="text" class="filter-input" data-filter="bi" placeholder="BI# search">
+    <input type="date" class="filter-input" data-filter="eraFrom" title="ERA from date">
+    <span class="active-count filter-count"></span>
+    <button class="reset-btn filter-reset">Reset filters</button>
+  </div>
+
+  <div class="grid-main">
+    <div class="panel">
+      <p class="panel-title">Projects per area</p>
+      <div class="chart-block">
+        <div class="legend-row" id="legendAreaDoughnut"></div>
+        <div class="chart-wrap" style="height:300px;">
+          <canvas id="areaDoughnutChart" role="img" aria-label="Doughnut chart of project counts per area">Project counts per area</canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <p class="panel-title">Projects per stage</p>
+      <div class="chart-block">
+        <div class="legend-row" id="legendStageDoughnut"></div>
+        <div class="chart-wrap" style="height:300px;">
+          <canvas id="stageChart" role="img" aria-label="Doughnut chart of project counts per stage">Project counts per stage</canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-main" style="grid-template-columns:1fr;">
+    <div class="panel">
+      <p class="panel-title">Projects per status</p>
+      <div class="chart-block">
+        <div class="legend-row" id="legendStatusDoughnut"></div>
+        <div class="chart-wrap" style="height:300px;">
+          <canvas id="statusChart" role="img" aria-label="Doughnut chart of project counts per status">Project counts per status</canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-main">
+    <div class="panel">
+      <p class="panel-title">Cost savings per year</p>
+      <div class="chart-block">
+        <div class="chart-wrap" style="height:240px;">
+          <canvas id="savingByYearChart" role="img" aria-label="Vertical bar chart of cost savings per year">Cost savings per year</canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <p class="panel-title">Cost avoidance per year</p>
+      <div class="chart-block">
+        <div class="chart-wrap" style="height:240px;">
+          <canvas id="avoidanceByYearChart" role="img" aria-label="Vertical bar chart of cost avoidance per year">Cost avoidance per year</canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-main" style="grid-template-columns:1fr;">
+    <div class="panel">
+      <p class="panel-title">Projects per engineer</p>
+      <div class="chart-block">
+        <div class="chart-wrap" style="height:240px;">
+          <canvas id="engineerChart" role="img" aria-label="Vertical bar chart of project counts per engineer">Project counts per engineer</canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </section>
+
+  <!-- ============ PROJECTS LIST ============ -->
+  <section class="page" data-page="table">
+
+  <div class="filter-bar">
+    <span class="f-label">Filter</span>
+    <select class="filter-select" data-filter="area"><option value="">All areas</option></select>
+    <select class="filter-select" data-filter="location"><option value="">All locations</option></select>
+    <select class="filter-select" data-filter="stage"><option value="">All stages</option></select>
+    <select class="filter-select" data-filter="engineer"><option value="">All engineers</option></select>
+    <input type="text" class="filter-input" data-filter="bi" placeholder="BI# search">
+    <input type="date" class="filter-input" data-filter="eraFrom" title="ERA from date">
+    <span class="active-count filter-count"></span>
+    <button class="reset-btn filter-reset">Reset filters</button>
+  </div>
+
+  <div class="table-panel">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:4px;">
+      <div>
+        <p class="panel-title" style="margin-bottom:2px;">Projects List</p>
+        <p class="panel-sub" style="margin:0;">Click column headers to sort &middot; click a row or its IT Scope button to view infrastructure details</p>
+      </div>
+      <button class="add-btn" id="exportProjectsBtn" style="margin:0;">Export to Excel</button>
+    </div>
+    <div class="table-scroll">
+      <table id="projTable">
+        <thead>
+          <tr>
+            <th data-key="bi">BI#</th>
+            <th data-key="name">Project name</th>
+            <th data-key="engineer">Engineer</th>
+            <th data-key="stage">Stage</th>
+            <th data-key="projectStatus">Project status</th>
+            <th data-key="era">ERA</th>
+            <th data-key="erc">ERC</th>
+            <th data-key="routeLabel">Location / Route</th>
+            <th data-key="areaLabel">Area</th>
+            <th data-key="saving">Saving</th>
+            <th data-key="avoidance">Avoidance</th>
+            <th class="nosort">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+    <div class="table-foot">
+      <span id="rowCountFoot"></span>
+      <span>Amounts in SAR</span>
+    </div>
+  </div>
+
+  </section>
+
+  <!-- ============ INFRASTRUCTURE ============ -->
+  <section class="page" data-page="infra">
+
+  <div class="filter-bar">
+    <span class="f-label">Filter</span>
+    <select class="filter-select" data-filter="area"><option value="">All areas</option></select>
+    <select class="filter-select" data-filter="location"><option value="">All locations</option></select>
+    <select class="filter-select" data-filter="stage"><option value="">All stages</option></select>
+    <select class="filter-select" data-filter="engineer"><option value="">All engineers</option></select>
+    <input type="text" class="filter-input" data-filter="bi" placeholder="BI# search">
+    <input type="date" class="filter-input" data-filter="eraFrom" title="ERA from date">
+    <span class="active-count filter-count"></span>
+    <button class="reset-btn filter-reset">Reset filters</button>
+  </div>
+
+  <div class="panel" style="margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+    <div>
+      <p class="panel-title" style="margin-bottom:2px;">Total IT Scope &amp; Infrastructure</p>
+      <p class="panel-sub" id="infraModeLabel" style="margin:0;">Showing totals for all projects</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <div class="mode-toggle">
+        <button class="mode-btn active" id="infraModeAll">All Projects</button>
+        <button class="mode-btn" id="infraModeFiltered">Filtered Projects</button>
+      </div>
+      <button class="add-btn" id="exportInfraBtn" style="margin:0;">Export to Excel</button>
+    </div>
+  </div>
+
+  <div class="infra-grid" id="infraGrid"></div>
+
+  <div class="table-panel">
+    <p class="panel-title">Equipments inventory by project</p>
+    <p class="panel-sub">Reflects the current filter selection above</p>
+    <div class="table-scroll">
+      <table id="infraTable">
+        <thead>
+          <tr>
+            <th>BI#</th>
+            <th>Project name</th>
+            <th>Location / Route</th>
+            <th class="nosort keep-case">FOCs</th>
+            <th class="nosort">FOC Length (km)</th>
+            <th class="nosort">Buildings</th>
+            <th class="nosort">DWDM</th>
+            <th class="nosort">PE Routers</th>
+            <th class="nosort">Switches</th>
+            <th class="nosort keep-case">Wi-Fi APs</th>
+            <th class="nosort">Users</th>
+            <th class="nosort">Rectifiers</th>
+            <th class="nosort">Generators</th>
+            <th class="nosort keep-case">UPSs</th>
+            <th>Radio Repeaters</th>
+            <th>Radio Shelters</th>
+            <th>Radio Towers</th>
+            <th>IP Phones</th>
+            <th>Analog Phones</th>
+            <th>Radio Base Stations</th>
+          </tr>
+        </thead>
+        <tbody id="infraTableBody"></tbody>
+      </table>
+    </div>
+    <div class="table-foot">
+      <span id="infraRowCountFoot"></span>
+      <span>Equipment quantities in units unless noted</span>
+    </div>
+  </div>
+
+  </section>
+
+  <!-- ============ FIBER MAP ============ -->
+  <section class="page" data-page="fibermap">
+
+  <div class="filter-bar">
+    <span class="f-label">Filter</span>
+    <select class="fm-select" data-fm="area"><option value="">All areas</option></select>
+    <select class="fm-select" data-fm="engineer"><option value="">All engineers</option></select>
+    <select class="fm-select" data-fm="stage"><option value="">All stages</option></select>
+    <input type="number" class="filter-input" id="fmMinFocLength" placeholder="Min FOC length (km)" style="width:150px;">
+    <input type="number" class="filter-input" id="fmMinFocs" placeholder="Min FOCs" style="width:100px;">
+    <input type="text" class="filter-input" id="fmSearch" placeholder="Search city, project, BI#, engineer" style="width:220px;">
+    <span class="active-count" id="fmActiveCount"></span>
+    <button class="reset-btn" id="fmResetBtn">Reset filters</button>
+  </div>
+
+  <div class="fiber-layout">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:6px;">
+        <p class="panel-title" style="margin-bottom:0;">Fiber Network Map</p>
+        <div class="mode-toggle">
+          <button class="mode-btn active" id="fmMapModeExisting">Existing Network</button>
+          <button class="mode-btn" id="fmMapModeNew">New / Upcoming FOCs</button>
+        </div>
+      </div>
+      <div class="map-legend" id="fiberLegend"></div>
+      <div style="position:relative;">
+        <svg id="fiberMapSvg" class="dashboard-map" viewBox="0 0 600 500"></svg>
+        <div class="tooltip-map" id="fiberMapTooltip"></div>
+        <div class="map-zoom-controls">
+          <button class="map-zoom-btn" title="Zoom in" onclick="zoomMap('fiberMapSvg', 1.3)">+</button>
+          <button class="map-zoom-btn" title="Zoom out" onclick="zoomMap('fiberMapSvg', 1/1.3)">&minus;</button>
+          <button class="map-zoom-btn" title="Reset view" onclick="resetMapZoom('fiberMapSvg')">&#8634;</button>
+        </div>
+      </div>
+    </div>
+    <div class="fiber-info-panel" id="fiberInfoPanel">
+      <p class="fiber-info-empty">Click a city marker or an FOC line to see project details here.</p>
+    </div>
+  </div>
+
+  <div class="panel editor-only" style="margin-top:18px;">
+    <p class="panel-title">Add an FOC cable to the map</p>
+    <p class="panel-sub">Draws a direct line between the two locations you pick, sized by length. Mark it "New / Upcoming" to plan it separately from the existing network.</p>
+    <div class="add-bar" style="border:none;background:transparent;padding:4px 0 0;">
+      <select id="focFrom" class="add-input" style="width:200px;"></select>
+      <select id="focTo" class="add-input" style="width:200px;"></select>
+      <input type="number" id="focLengthInput" placeholder="Length (km)" class="add-input" style="width:130px;">
+      <input type="number" id="focTotalInput" placeholder="Total FOCs" class="add-input" style="width:110px;">
+      <select id="focBiRef" class="add-input" style="width:220px;"></select>
+      <select id="focStatus" class="add-input" style="width:170px;">
+        <option value="existing">Existing network</option>
+        <option value="new">New / Upcoming</option>
+      </select>
+      <button class="add-btn" id="addFocBtn">Add FOC</button>
+    </div>
+    <div style="margin-top:10px;"><span class="add-error" id="focError"></span></div>
+
+    <div class="table-scroll" style="margin-top:16px;">
+      <table id="focCableTable">
+        <thead>
+          <tr>
+            <th class="nosort">From</th>
+            <th class="nosort">To</th>
+            <th class="nosort">Length (km)</th>
+            <th class="nosort keep-case">Total FOCs</th>
+            <th class="nosort">Linked project</th>
+            <th class="nosort">Status</th>
+            <th class="nosort">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="focCableTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  </section>
+
+  <!-- ============ ADD PROJECT ============ -->
+  <section class="page editor-only" data-page="add">
+
+  <div class="panel">
+    <p class="panel-title">Add a project</p>
+    <p class="panel-sub">New entries update the overview, charts, table, infrastructure summary, and fiber map immediately</p>
+
+    <p class="add-section-title">Project details</p>
+    <div class="add-bar" style="border:none;background:transparent;padding:4px 0 0;">
+      <input type="text" id="addBi" placeholder="BI#" class="add-input" style="width:110px;">
+      <input type="text" id="addName" placeholder="Project name" class="add-input" style="width:220px;">
+      <input type="text" id="addEngineer" placeholder="Engineer" class="add-input" style="width:150px;">
+      <select id="addStage" class="add-input">
+        <option value="Study">Study</option>
+        <option value="DBSP">DBSP</option>
+        <option value="PP">PP</option>
+        <option value="DD">DD</option>
+        <option value="Construction">Construction</option>
+      </select>
+      <select id="addProjectStatus" class="add-input">
+        <option value="Active">Active</option>
+        <option value="On Hold">On Hold</option>
+        <option value="Completed">Completed</option>
+      </select>
+      <input type="text" id="addEra" placeholder="ERA (m/d/yyyy)" class="add-input" style="width:140px;">
+      <input type="text" id="addErc" placeholder="ERC (m/d/yyyy)" class="add-input" style="width:140px;">
+      <input type="number" id="addSaving" placeholder="Saving (SAR)" class="add-input" style="width:130px;">
+      <input type="number" id="addAvoidance" placeholder="Avoidance (SAR)" class="add-input" style="width:130px;">
+    </div>
+
+    <p class="add-section-title">Location</p>
+    <p class="panel-sub" style="margin-top:-4px;margin-bottom:10px;">Choose a single site for a city/facility project, or a From/To pair for a pipeline route.</p>
+    <div class="mode-toggle" style="margin-bottom:12px;width:fit-content;">
+      <button type="button" class="mode-btn active" id="addLocModeSingle">Single site</button>
+      <button type="button" class="mode-btn" id="addLocModeRoute">Pipeline route</button>
+    </div>
+    <div class="add-bar" id="addLocSingleBar" style="border:none;background:transparent;padding:4px 0 0;">
+      <label class="add-field-label" for="addLocation">Site location</label>
+      <select id="addLocation" class="add-input" style="width:260px;"></select>
+      <input type="text" id="addAreaPreview" class="add-input" placeholder="Area (auto-computed)" style="width:220px;" readonly>
+    </div>
+    <div class="add-bar" id="addLocRouteBar" style="border:none;background:transparent;padding:4px 0 0;display:none;">
+      <label class="add-field-label" for="addFrom">From</label>
+      <select id="addFrom" class="add-input" style="width:200px;"></select>
+      <label class="add-field-label" for="addTo">To</label>
+      <select id="addTo" class="add-input" style="width:200px;"></select>
+      <input type="text" id="addAreaPreviewRoute" class="add-input" placeholder="Area (auto-computed)" style="width:220px;" readonly>
+    </div>
+
+    <p class="add-section-title">IT Scope &amp; Infrastructure (optional, defaults to 0)</p>
+    <div class="add-bar" style="border:none;background:transparent;padding:4px 0 0;">
+      <input type="number" id="addFocs" placeholder="Total FOCs" class="add-input" style="width:110px;">
+      <input type="number" id="addFocLength" placeholder="FOC Length (km)" class="add-input" style="width:130px;">
+      <input type="number" id="addBuildings" placeholder="Buildings" class="add-input" style="width:100px;">
+      <input type="number" id="addDwdm" placeholder="DWDM" class="add-input" style="width:90px;">
+      <input type="number" id="addPeRouters" placeholder="PE Routers" class="add-input" style="width:100px;">
+      <input type="number" id="addSwitches" placeholder="Switches" class="add-input" style="width:100px;">
+      <input type="number" id="addWifiAPs" placeholder="Wi-Fi APs" class="add-input" style="width:100px;">
+      <input type="number" id="addUsers" placeholder="Users" class="add-input" style="width:90px;">
+      <input type="number" id="addRectifiers" placeholder="Rectifiers" class="add-input" style="width:100px;">
+      <input type="number" id="addGenerators" placeholder="Generators" class="add-input" style="width:100px;">
+      <input type="number" id="addUpss" placeholder="UPSs" class="add-input" style="width:90px;">
+      <input type="number" id="addRadioRepeaters" placeholder="Radio Repeaters" class="add-input" style="width:130px;">
+      <input type="number" id="addRadioShelters" placeholder="Radio Shelters" class="add-input" style="width:120px;">
+      <input type="number" id="addRadioTowers" placeholder="Radio Towers" class="add-input" style="width:120px;">
+      <input type="number" id="addIpPhones" placeholder="IP Phones" class="add-input" style="width:100px;">
+      <input type="number" id="addAnalogPhones" placeholder="Analog Phones" class="add-input" style="width:120px;">
+      <input type="number" id="addRadioBaseStations" placeholder="Radio Base Stations" class="add-input" style="width:150px;">
+    </div>
+
+    <div style="margin-top:14px;display:flex;align-items:center;gap:14px;">
+      <button class="add-btn" id="addProjectBtn">Add project</button>
+      <button class="reset-btn" id="resetDataBtn" style="margin-left:0;">Reset to original data</button>
+      <span class="add-error" id="addError"></span>
+      <span class="add-success" id="addSuccess"></span>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:18px;">
+    <p class="panel-title">Add a new location</p>
+    <p class="panel-sub">For a city or facility not already on the approved list. Pick its region &mdash; if you don't have exact coordinates, we'll place it near the middle of that region so it still appears on the map (marked "&asymp;" as approximate) until you can supply the real ones.</p>
+    <div class="add-bar" style="border:none;background:transparent;padding:4px 0 0;">
+      <input type="text" id="newLocName" placeholder="Location name" class="add-input" style="width:200px;">
+      <select id="newLocArea" class="add-input" style="width:180px;"></select>
+      <input type="number" id="newLocLat" placeholder="Latitude (optional)" class="add-input" style="width:170px;" step="0.0001">
+      <input type="number" id="newLocLon" placeholder="Longitude (optional)" class="add-input" style="width:170px;" step="0.0001">
+      <button class="add-btn" id="addLocationBtn">Add location</button>
+    </div>
+    <div style="margin-top:10px;"><span class="add-error" id="newLocError"></span></div>
+    <div class="table-scroll" style="margin-top:16px;">
+      <table id="locationTable">
+        <thead>
+          <tr>
+            <th class="nosort">Name</th>
+            <th class="nosort">Region</th>
+            <th class="nosort">Coordinates</th>
+            <th class="nosort">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="locationTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:18px;">
+    <p class="panel-title">Bulk import projects from a file</p>
+    <p class="panel-sub">Upload an Excel (.xlsx/.xls/.csv) or Word (.docx) file with a table of projects, or a PDF export. Download the template below for the exact column layout we expect. We match columns by header name (BI#, Project Name, Scope, Engineer, Stage, ERA, ERC, Location or From/To Location, Cost Savings, Cost Avoidance). IT Scope equipment can be either separate columns (PE Routers, Switches, etc.) or one combined column (e.g. "IT Scope" or "Equipment Search") listing each item like "PE Routers: 6, Switches: 72, ..." — both formats are read. Excel and Word tables import reliably; PDF text extraction is best-effort and works best on simple, table-formatted exports.</p>
+    <div class="add-bar" style="border:none;background:transparent;padding:4px 0 0;">
+      <button class="reset-btn" id="downloadTemplateBtn" style="margin-left:0;">Download Excel template</button>
+      <input type="file" id="importFileInput" accept=".xlsx,.xls,.csv,.docx,.pdf" class="add-input" style="width:auto;">
+      <button class="add-btn" id="parseImportBtn">Parse file</button>
+    </div>
+    <div style="margin-top:10px;"><span class="add-error" id="importError"></span><span class="add-success" id="importStatus"></span></div>
+    <div id="importPreviewWrap" style="display:none;margin-top:16px;">
+      <p class="panel-sub" id="importPreviewNote"></p>
+      <div class="table-scroll">
+        <table id="importPreviewTable">
+          <thead><tr id="importPreviewHead"></tr></thead>
+          <tbody id="importPreviewBody"></tbody>
+        </table>
+      </div>
+      <div style="margin-top:14px;display:flex;align-items:center;gap:14px;">
+        <button class="add-btn" id="confirmImportBtn">Import all valid rows</button>
+        <button class="reset-btn" id="cancelImportBtn" style="margin-left:0;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  </section>
+
+</div>
+
+<div id="toastContainer" class="toast-container"></div>
+
+<div class="itscope-overlay" id="confirmOverlay"></div>
+<div class="confirm-modal" id="confirmModal">
+  <p class="confirm-modal-text" id="confirmModalText"></p>
+  <div class="confirm-modal-actions">
+    <button class="reset-btn" id="confirmModalCancel">Cancel</button>
+    <button class="add-btn" id="confirmModalOk" style="background:var(--rust);">Delete</button>
+  </div>
+</div>
+
+<div class="itscope-overlay" id="itScopeOverlay"></div>
+<aside class="itscope-panel" id="itScopePanel">
+  <div class="itscope-header">
+    <button class="itscope-close" id="itScopeClose">&times;</button>
+    <div class="itscope-nav">
+      <button id="itScopePrev">&lsaquo; Previous project</button>
+      <button id="itScopeNext">Next project &rsaquo;</button>
+      <button class="itscope-export-btn editor-only" id="itScopeEditBtn">Edit IT Scope</button>
+      <button class="itscope-export-btn editor-only" id="itScopeSaveBtn" style="display:none;background:rgba(63,169,162,0.25);border-color:#3FA9A2;">Save changes</button>
+      <button class="itscope-export-btn editor-only" id="itScopeCancelEditBtn" style="display:none;">Cancel</button>
+      <button class="itscope-export-btn" id="itScopePrint">Export / Print</button>
+    </div>
+    <h2 id="itScopeTitle">&nbsp;</h2>
+    <div class="itscope-route" id="itScopeRoute"></div>
+    <div class="itscope-bipill" id="itScopeBi"></div>
+    <div class="itscope-meta" id="itScopeMeta"></div>
+    <div class="itscope-summary" id="itScopeSummary"></div>
+  </div>
+  <div class="itscope-body">
+    <div class="itscope-body-head">
+      <h3>IT Scope &amp; Infrastructure</h3>
+      <div class="itscope-controls">
+        <input type="text" id="itScopeSearch" placeholder="Search equipment">
+        <select id="itScopeTypeFilter"><option value="">All Equipment</option></select>
+        <label class="zero-toggle"><input type="checkbox" id="itScopeZeroToggle"> Show zero quantities</label>
+      </div>
+    </div>
+    <div class="equipment-grid" id="equipmentGrid"></div>
+  </div>
+</aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.2.0/chartjs-plugin-datalabels.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/locations.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/maps.js"></script>
+<script src="js/table.js"></script>
+<script src="js/infra.js"></script>
+<script src="js/fiber.js"></script>
+<script src="js/import.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
